@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "桥练 · 蓝桥杯算法训练台",
+  "short_name": "桥练",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#173c90",
+  "icons": [
+    {"src":"./media/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"./media/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}

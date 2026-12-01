@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173c90">
+  <meta name="description" content="桥练蓝桥杯算法训练台。按专题练习原创算法题，在本地运行和评测 Python、JavaScript 代码。">
+  <title>桥练 · 蓝桥杯算法训练台</title>
+  <link rel="icon" href="./media/icon-192.png">
+  <link rel="apple-touch-icon" href="./media/icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <a href="#content" class="skip">跳到主要内容</a>
+  <aside class="sidebar" aria-label="侧边栏">
+    <a class="brand" href="#home" aria-label="桥练，返回训练总览">
+      <span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 28h30M9 27l8-16v16m0-16 9 16m0-12v12m0-12 6 12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
+      <span><strong>桥练</strong><small>QIAOLIAN LAB</small></span>
+    </a>
+    <div id="side-nav"></div>
+    <div class="side-foot">
+      <button id="install-side" class="install-side"><span class="sq-icon" data-icon="download"></span><span><b>安装应用</b><small>离线也能练习</small></span></button>
+      <a class="github-link" href="https://github.com/xuyuanbao666/langqiao-practice" target="_blank" rel="noreferrer"><span data-icon="git"></span>GitHub 仓库</a>
+    </div>
+  </aside>
+  <div class="layout">
+    <header class="topbar"><div class="crumb"><span class="mobile-logo">桥练</span><span class="desktop-crumb">练习空间</span><span class="slash">/</span><span id="crumb-current">训练总览</span></div><span id="today-date" class="date-line"></span><button id="install-mobile" class="mobile-install" aria-label="安装应用"><span data-icon="download"></span></button></header>
+    <main id="content" tabindex="-1"><p class="loading">正在打开题库…</p></main>
+    <footer>桥练 · 蓝桥杯备赛练习 <span>原创题库 · 独立开发</span></footer>
+  </div>
+  <nav id="mobile-nav" class="mobile-nav" aria-label="移动端导航"></nav>
+  <dialog id="install-dialog"><div id="install-body"></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="./art.js" defer></script>
+  <script src="./judge.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>

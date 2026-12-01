@@ -1,0 +1,6 @@
+Skulpt browser distribution, from https://github.com/skulpt/skulpt-dist (master).
+The bundled files match these upstream Git blob IDs:
+  skulpt.min.js       86e34f3d2d1e6a8a356f36d0c17aa3a71520e600
+  skulpt-stdlib.js    0c0a78ad6417c381842f46149c571614f39cfb31
+LICENSE.txt is from https://github.com/skulpt/skulpt/blob/master/LICENSE,
+  blob ea0b2d79903f725865ab2b96f5aafeba9e81e619.

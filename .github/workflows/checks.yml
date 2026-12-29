@@ -18,3 +18,35 @@ jobs:
           node --check dist/judge.js
           node --check dist/sw.js
           node tools/check.mjs
+      - name: Build Windows launcher with the checked offline page
+        run: |
+          python3 tools/build_desktop.py --html practice.html
+          sha256sum practice.html > practice.sha256
+          cp dist/downloads/Qiaolian-Windows-x64.zip .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qiaolian-windows
+          path: |
+            Qiaolian-Windows-x64.zip
+            practice.sha256
+          if-no-files-found: error
+          retention-days: 14
+  verify-windows:
+    needs: exercise-bank
+    runs-on: windows-2022
+    timeout-minutes: 6
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: qiaolian-windows
+      - name: Verify the launched page matches the build
+        shell: pwsh
+        run: |
+          Expand-Archive -Path Qiaolian-Windows-x64.zip -DestinationPath app
+          $expected = ((Get-Content practice.sha256) -split ' ')[0]
+          $launcher = Start-Process -FilePath ".\app\Qiaolian.exe" -PassThru
+          if (!$launcher.WaitForExit(30000)) { throw 'Launcher timed out' }
+          if ($launcher.ExitCode -ne 0) { throw 'Launcher failed' }
+          $page = Join-Path $env:LOCALAPPDATA 'QiaolianPractice\practice.html'
+          if ((Get-FileHash $page -Algorithm SHA256).Hash -ne $expected) { throw 'Unexpected page content' }
+          if (!(Select-String -Path $page -Pattern 'solutionJs' -SimpleMatch -Quiet)) { throw 'Missing JavaScript solutions' }

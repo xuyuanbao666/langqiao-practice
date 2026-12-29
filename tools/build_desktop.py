@@ -21,11 +21,11 @@ IMPORTS = {
                  "GetTempFileNameW", "CreateFileW", "WriteFile", "CloseHandle", "MoveFileExW", "DeleteFileW", "ExitProcess"),
     "SHELL32": ("ShellExecuteW",), "USER32": ("MessageBoxW",), "SHLWAPI": ("UrlCreateFromPathW",),
 }
-USAGE = """桥练 · 蓝桥杯算法训练台 1.0.0
+USAGE = """桥练 · 蓝桥杯算法训练台 1.0.1
 Windows 10/11 x64 便携版
 
 解压后双击 Qiaolian.exe。使用系统的 Edge 打开独立窗口；找不到 Edge 时会使用默认浏览器。
-题库和 Python / JavaScript 判题组件已内置，整个练习过程可离线使用。
+双语参考解法、题库和 Python / JavaScript 判题组件已内置，整个练习过程可离线使用。
 应用文件保存在 %LOCALAPPDATA%\\QiaolianPractice。保留同一浏览器配置可继续使用原有草稿和记录。
 每次运行样例只检查公开样例；提交评测检查该题的全部五组输入。
 项目地址 https://github.com/xuyuanbao666/langqiao-practice

@@ -4,7 +4,9 @@
 
 ## 下载 Windows 版
 
-网页版和源码包含双语解法。以下 Windows 下载包为先前构建，内容以打包时版本为准。
+Windows x64 便携版 1.0.1 和网页版均包含 18 道题的双语参考解法。[自动检查记录](https://github.com/xuyuanbao666/langqiao-practice/actions/runs/52450665014) 覆盖判题自检、Windows 启动与内嵌页面校验。此包未进行代码签名。
+
+ZIP 的 SHA-256 为 `032170a008b53c83913ecc5a1859a984469fa6dc07da13db917d89adb59aa93e`。
 
 [下载 Qiaolian-Windows-x64.zip](https://github.com/xuyuanbao666/langqiao-practice/raw/refs/heads/main/dist/downloads/Qiaolian-Windows-x64.zip)
 

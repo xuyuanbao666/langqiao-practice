@@ -1,0 +1,20 @@
+name: Reference solutions
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  exercise-bank:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - run: |
+          node --check dist/app.js
+          node --check dist/judge.js
+          node --check dist/sw.js
+          node tools/check.mjs

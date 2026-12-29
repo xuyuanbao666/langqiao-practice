@@ -11,6 +11,7 @@
     "output": "输出一个整数，表示各个数位之和。",
     "hint": "把号码当作字符串逐个读取。字符 '0' 到 '9' 均可用 int 转为对应的整数。",
     "solution": "print(sum(int(c) for c in input().strip()))",
+    "solutionJs": "function solve(input) {\n  let sum = 0;\n  for (const digit of input.trim()) sum += Number(digit);\n  return sum;\n}",
     "samples": [
       {
         "input": "30205",
@@ -48,6 +49,7 @@
     "output": "按询问顺序，每行输出一个总长度。",
     "hint": "让 p[0] = 0，p[i] 表示前 i 段之和。第 l 到 r 段之和就是 p[r] - p[l-1]。",
     "solution": "n, q = map(int, input().split())\np = [0]\nfor x in map(int, input().split()):\n    p.append(p[-1] + x)\nfor _ in range(q):\n    l, r = map(int, input().split())\n    print(p[r] - p[l-1])",
+    "solutionJs": "function solve(input) {\n  const nums = input.trim().split(/\\s+/).map(Number);\n  const [n, q] = nums;\n  const prefix = [0];\n  for (let i = 1; i <= n; i++) prefix[i] = prefix[i - 1] + nums[i + 1];\n  const answers = [];\n  let pos = n + 2;\n  for (let i = 0; i < q; i++) {\n    const l = nums[pos++], r = nums[pos++];\n    answers.push(prefix[r] - prefix[l - 1]);\n  }\n  return answers.join(\"\\n\");\n}",
     "samples": [
       {
         "input": "5 3\n2 4 1 7 3\n1 3\n3 5\n4 4",
@@ -85,6 +87,7 @@
     "output": "一行输出升序排列的不同号码，相邻号码用空格分隔。",
     "hint": "用集合保留不同的值，再对集合排序。输出时把数字转换成字符串。",
     "solution": "n = int(input())\nnums = set(map(int, input().split()))\nprint(\" \".join(map(str, sorted(nums))))",
+    "solutionJs": "function solve(input) {\n  const nums = input.trim().split(/\\s+/).map(Number);\n  const unique = new Set(nums.slice(1));\n  return [...unique].sort((a, b) => a - b).join(\" \");\n}",
     "samples": [
       {
         "input": "7\n4 2 4 -1 2 0 5",
@@ -122,6 +125,7 @@
     "output": "输出缺少的编号。",
     "hint": "完整编号的和是 n(n+1)/2。减去已签到编号的总和即可。",
     "solution": "n = int(input())\nprint(n * (n + 1) // 2 - sum(map(int, input().split())))",
+    "solutionJs": "function solve(input) {\n  const nums = input.trim().split(/\\s+/).map(Number);\n  const [n, ...present] = nums;\n  return n * (n + 1) / 2 - present.reduce((sum, id) => sum + id, 0);\n}",
     "samples": [
       {
         "input": "5\n3 5 1 2",
@@ -159,6 +163,7 @@
     "output": "输出最长连续晴天数。",
     "hint": "维护当前连续晴天数和历史最大值。遇到 R 时只清零当前值。",
     "solution": "cur = best = 0\nfor c in input():\n    cur = cur + 1 if c == \"S\" else 0\n    best = max(best, cur)\nprint(best)",
+    "solutionJs": "function solve(input) {\n  let best = 0, streak = 0;\n  for (const day of input.trim()) {\n    streak = day === \"S\" ? streak + 1 : 0;\n    best = Math.max(best, streak);\n  }\n  return best;\n}",
     "samples": [
       {
         "input": "SSRSSSRSS",
@@ -196,6 +201,7 @@
     "output": "输出班次的编号（从 1 开始）。若所有车都已发出，输出 −1。",
     "hint": "在半开区间 [lo, hi) 中寻找第一个大于等于 t 的下标。若停在 n，则没有可乘班次。",
     "solution": "n, t = map(int, input().split())\na = list(map(int, input().split()))\nlo, hi = 0, n\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    if a[mid] < t:\n        lo = mid + 1\n    else:\n        hi = mid\nprint(lo + 1 if lo < n else -1)",
+    "solutionJs": "function solve(input) {\n  const nums = input.trim().split(/\\s+/).map(Number);\n  const [n, target, ...times] = nums;\n  let lo = 0, hi = n;\n  while (lo < hi) {\n    const mid = Math.floor((lo + hi) / 2);\n    if (times[mid] < target) lo = mid + 1;\n    else hi = mid;\n  }\n  return lo === n ? -1 : lo + 1;\n}",
     "samples": [
       {
         "input": "5 8\n2 8 8 12 15",
@@ -233,6 +239,7 @@
     "output": "输出最多可安排的活动数。",
     "hint": "按结束时间升序选择活动，每次取开始时间不早于上次结束的第一场。",
     "solution": "n = int(input())\na = [list(map(int, input().split())) for _ in range(n)]\nend, total = -1, 0\nfor s, e in sorted(a, key=lambda v: v[1]):\n    if s >= end:\n        total += 1\n        end = e\nprint(total)",
+    "solutionJs": "function solve(input) {\n  const nums = input.trim().split(/\\s+/).map(Number);\n  const slots = [];\n  for (let i = 1; i < nums.length; i += 2) slots.push([nums[i], nums[i + 1]]);\n  slots.sort((a, b) => a[1] - b[1]);\n  let lastEnd = -1, count = 0;\n  for (const [start, end] of slots) {\n    if (start < lastEnd) continue;\n    count++;\n    lastEnd = end;\n  }\n  return count;\n}",
     "samples": [
       {
         "input": "5\n0 3\n1 2\n2 4\n4 7\n3 6",
@@ -270,6 +277,7 @@
     "output": "输出最长合法路段的长度。",
     "hint": "记录每个数上次出现的位置。右端移动时，左端只向右跳，不能向左回退。",
     "solution": "n = int(input())\nlast = {}\nleft = best = 0\nfor i, x in enumerate(map(int, input().split())):\n    left = max(left, last.get(x, -1) + 1)\n    best = max(best, i - left + 1)\n    last[x] = i\nprint(best)",
+    "solutionJs": "function solve(input) {\n  const nums = input.trim().split(/\\s+/).map(Number);\n  const last = new Map();\n  let left = 1, best = 0;\n  for (let i = 1; i <= nums[0]; i++) {\n    if (last.has(nums[i])) left = Math.max(left, last.get(nums[i]) + 1);\n    last.set(nums[i], i);\n    best = Math.max(best, i - left + 1);\n  }\n  return best;\n}",
     "samples": [
       {
         "input": "7\n1 2 3 2 4 5 1",
@@ -307,6 +315,7 @@
     "output": "输出最小总距离。",
     "hint": "将最左和最右的村庄配对。站点落在每对中间时这一对的距离和最小，因此可以选中位数。",
     "solution": "n = int(input())\na = sorted(map(int, input().split()))\nm = a[n // 2]\nprint(sum(abs(x-m) for x in a))",
+    "solutionJs": "function solve(input) {\n  const nums = input.trim().split(/\\s+/).map(Number);\n  const [n, ...x] = nums;\n  x.sort((a, b) => a - b);\n  const median = x[Math.floor(n / 2)];\n  return x.reduce((sum, v) => sum + Math.abs(v - median), 0);\n}",
     "samples": [
       {
         "input": "5\n1 2 5 9 11",
@@ -344,6 +353,7 @@
     "output": "输出 n 个整数，用空格分隔。",
     "hint": "在差分数组的 l 位置加 d，在 r+1 位置减 d，最后做一次前缀和。",
     "solution": "n, q = map(int, input().split())\ndif = [0] * (n + 2)\nfor _ in range(q):\n    l, r, d = map(int, input().split())\n    dif[l] += d\n    dif[r+1] -= d\ncur, ans = 0, []\nfor i in range(1, n+1):\n    cur += dif[i]\n    ans.append(str(cur))\nprint(\" \".join(ans))",
+    "solutionJs": "function solve(input) {\n  const nums = input.trim().split(/\\s+/).map(Number);\n  const [n, q] = nums;\n  const diff = Array(n + 2).fill(0);\n  let pos = 2;\n  for (let i = 0; i < q; i++) {\n    const l = nums[pos++], r = nums[pos++], delta = nums[pos++];\n    diff[l] += delta;\n    diff[r + 1] -= delta;\n  }\n  for (let i = 1; i <= n; i++) diff[i] += diff[i - 1];\n  return diff.slice(1, n + 1).join(\" \");\n}",
     "samples": [
       {
         "input": "5 2\n1 3 2\n3 5 -1",
@@ -381,6 +391,7 @@
     "output": "输出最少张数，无法恰好凑出时输出 −1。",
     "hint": "令 dp[0]=0。对每个金额 x，枚举最后一张邮票的面值 v，从 dp[x-v] 转移。",
     "solution": "n, m = map(int, input().split())\ncoins = list(map(int, input().split()))\ndp = [0] + [m+1] * m\nfor x in range(1, m+1):\n    for v in coins:\n        if v <= x:\n            dp[x] = min(dp[x], dp[x-v] + 1)\nprint(dp[m] if dp[m] <= m else -1)",
+    "solutionJs": "function solve(input) {\n  const nums = input.trim().split(/\\s+/).map(Number);\n  const [n, amount, ...coins] = nums;\n  const dp = Array(amount + 1).fill(Infinity);\n  dp[0] = 0;\n  for (let x = 1; x <= amount; x++) {\n    for (const coin of coins) {\n      if (coin <= x) dp[x] = Math.min(dp[x], dp[x - coin] + 1);\n    }\n  }\n  return Number.isFinite(dp[amount]) ? dp[amount] : -1;\n}",
     "samples": [
       {
         "input": "3 6\n1 3 4",
@@ -418,6 +429,7 @@
     "output": "输出到达第 n 格时的最大总分。",
     "hint": "第 1 格只能从起点到达。从第 2 格起，取前两个位置中的较大得分，再加本格分数。",
     "solution": "n = int(input())\na = list(map(int, input().split()))\nprev, cur = 0, a[0]\nfor x in a[1:]:\n    prev, cur = cur, max(prev, cur) + x\nprint(cur)",
+    "solutionJs": "function solve(input) {\n  const nums = input.trim().split(/\\s+/).map(Number);\n  const [n, ...score] = nums;\n  let prev = 0, current = score[0];\n  for (let i = 1; i < n; i++) {\n    [prev, current] = [current, Math.max(prev, current) + score[i]];\n  }\n  return current;\n}",
     "samples": [
       {
         "input": "5\n2 -5 4 3 1",
@@ -455,6 +467,7 @@
     "output": "输出最少步数，无法到达输出 −1。",
     "hint": "每个空格作为一个节点。从起点做广度优先搜索，第一次到达终点时的层数就是答案。用队列头下标避免反复删除首元素。",
     "solution": "h, w = map(int, input().split())\ngrid = [input().strip() for _ in range(h)]\ndist = [[-1]*w for _ in range(h)]\ndist[0][0] = 0\nqueue, head = [(0,0)], 0\nwhile head < len(queue):\n    r, c = queue[head]\n    head += 1\n    for dr, dc in ((1,0),(-1,0),(0,1),(0,-1)):\n        y, x = r+dr, c+dc\n        if 0 <= y < h and 0 <= x < w and grid[y][x] == \".\" and dist[y][x] == -1:\n            dist[y][x] = dist[r][c] + 1\n            queue.append((y,x))\nprint(dist[-1][-1])",
+    "solutionJs": "function solve(input) {\n  const [h, w, ...grid] = input.trim().split(/\\s+/);\n  const height = Number(h), width = Number(w);\n  const distance = Array.from({ length: height }, () => Array(width).fill(-1));\n  const queue = [[0, 0]];\n  distance[0][0] = 0;\n  for (let i = 0; i < queue.length; i++) {\n    const [r, c] = queue[i];\n    for (const [dr, dc] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {\n      const y = r + dr, x = c + dc;\n      if (y < 0 || y >= height || x < 0 || x >= width) continue;\n      if (grid[y][x] !== \".\" || distance[y][x] !== -1) continue;\n      distance[y][x] = distance[r][c] + 1;\n      queue.push([y, x]);\n    }\n  }\n  return distance[height - 1][width - 1];\n}",
     "samples": [
       {
         "input": "3 4\n....\n.##.\n....",
@@ -492,6 +505,7 @@
     "output": "输出最短耗时。无法到达时输出 −1。",
     "hint": "使用 Dijkstra 算法，每轮选出尚未确定且距离最小的站点，再尝试经由它更新邻站。此范围内可以线性扫描选点。",
     "solution": "n, m = map(int, input().split())\ng = [[] for _ in range(n)]\nfor _ in range(m):\n    a,b,w = map(int, input().split())\n    g[a-1].append((b-1,w))\n    g[b-1].append((a-1,w))\ninf = 10**15\nd, used = [inf]*n, [False]*n\nd[0] = 0\nfor _ in range(n):\n    u = -1\n    for i in range(n):\n        if not used[i] and (u == -1 or d[i] < d[u]):\n            u = i\n    if u == -1 or d[u] == inf:\n        break\n    used[u] = True\n    for v,w in g[u]:\n        d[v] = min(d[v], d[u] + w)\nprint(-1 if d[-1] == inf else d[-1])",
+    "solutionJs": "function solve(input) {\n  const nums = input.trim().split(/\\s+/).map(Number);\n  const [n, m] = nums;\n  const edges = Array.from({ length: n + 1 }, () => []);\n  let pos = 2;\n  for (let i = 0; i < m; i++) {\n    const u = nums[pos++], v = nums[pos++], w = nums[pos++];\n    edges[u].push([v, w]);\n    edges[v].push([u, w]);\n  }\n  const dist = Array(n + 1).fill(Infinity);\n  const used = Array(n + 1).fill(false);\n  dist[1] = 0;\n  for (let i = 0; i < n; i++) {\n    let u = -1;\n    for (let v = 1; v <= n; v++) {\n      if (!used[v] && (u === -1 || dist[v] < dist[u])) u = v;\n    }\n    if (u === -1 || !Number.isFinite(dist[u])) break;\n    used[u] = true;\n    for (const [v, w] of edges[u]) dist[v] = Math.min(dist[v], dist[u] + w);\n  }\n  return Number.isFinite(dist[n]) ? dist[n] : -1;\n}",
     "samples": [
       {
         "input": "4 4\n1 2 2\n2 4 4\n1 3 7\n3 4 1",
@@ -529,6 +543,7 @@
     "output": "输出灯塔群数量。",
     "hint": "初始每座灯塔独立。用并查集合并航线的两个端点，只有两个集合不同时才减少群数。",
     "solution": "n,m = map(int,input().split())\np = list(range(n+1))\ndef root(x):\n    while p[x] != x:\n        p[x] = p[p[x]]\n        x = p[x]\n    return x\ncount = n\nfor _ in range(m):\n    a,b = map(int,input().split())\n    u,v = root(a),root(b)\n    if u != v:\n        p[u] = v\n        count -= 1\nprint(count)",
+    "solutionJs": "function solve(input) {\n  const nums = input.trim().split(/\\s+/).map(Number);\n  const [n, m] = nums;\n  const parent = Array.from({ length: n + 1 }, (_, i) => i);\n  function root(x) {\n    while (parent[x] !== x) {\n      parent[x] = parent[parent[x]];\n      x = parent[x];\n    }\n    return x;\n  }\n  let count = n, pos = 2;\n  for (let i = 0; i < m; i++) {\n    const a = root(nums[pos++]), b = root(nums[pos++]);\n    if (a !== b) {\n      parent[a] = b;\n      count--;\n    }\n  }\n  return count;\n}",
     "samples": [
       {
         "input": "5 3\n1 2\n2 3\n4 5",
@@ -566,6 +581,7 @@
     "output": "输出最大总价值。",
     "hint": "一维 dp 按容量从大到小更新，避免本轮同一件物品被重复选择。",
     "solution": "n,c = map(int,input().split())\ndp = [0]*(c+1)\nfor _ in range(n):\n    w,v = map(int,input().split())\n    for j in range(c,w-1,-1):\n        dp[j] = max(dp[j],dp[j-w]+v)\nprint(dp[c])",
+    "solutionJs": "function solve(input) {\n  const nums = input.trim().split(/\\s+/).map(Number);\n  const [n, capacity] = nums;\n  const dp = Array(capacity + 1).fill(0);\n  let pos = 2;\n  for (let i = 0; i < n; i++) {\n    const w = nums[pos++], v = nums[pos++];\n    // 从大到小更新，避免同一件物品被重复使用。\n    for (let j = capacity; j >= w; j--) {\n      dp[j] = Math.max(dp[j], dp[j - w] + v);\n    }\n  }\n  return dp[capacity];\n}",
     "samples": [
       {
         "input": "3 5\n2 4\n3 5\n4 7",
@@ -603,6 +619,7 @@
     "output": "输出尽可能小的最大页数。",
     "hint": "在最大单册页数到总页数之间二分上限。贪心检查该上限至少需要几组；组数不超过 k 时可以继续拆分。",
     "solution": "n,k = map(int,input().split())\na = list(map(int,input().split()))\nlo,hi = max(a),sum(a)\nwhile lo < hi:\n    mid = (lo+hi)//2\n    groups,load = 1,0\n    for x in a:\n        if load+x > mid:\n            groups += 1\n            load = 0\n        load += x\n    if groups <= k:\n        hi = mid\n    else:\n        lo = mid+1\nprint(lo)",
+    "solutionJs": "function solve(input) {\n  const nums = input.trim().split(/\\s+/).map(Number);\n  const [n, k, ...pages] = nums;\n  let lo = Math.max(...pages), hi = pages.reduce((s, x) => s + x, 0);\n  while (lo < hi) {\n    const mid = Math.floor((lo + hi) / 2);\n    let groups = 1, load = 0;\n    for (const size of pages) {\n      if (load + size > mid) {\n        groups++;\n        load = 0;\n      }\n      load += size;\n    }\n    if (groups <= k) hi = mid;\n    else lo = mid + 1;\n  }\n  return lo;\n}",
     "samples": [
       {
         "input": "5 2\n7 2 5 10 8",
@@ -640,6 +657,7 @@
     "output": "按询问顺序，每行输出一个矩形和。",
     "hint": "先求左上角到各格子的前缀和。矩形和可用右下前缀减去上、左两块，再加回左上重叠块。",
     "solution": "h,w,q = map(int,input().split())\np = [[0]*(w+1) for _ in range(h+1)]\nfor i in range(1,h+1):\n    row = list(map(int,input().split()))\n    for j in range(1,w+1):\n        p[i][j] = row[j-1]+p[i-1][j]+p[i][j-1]-p[i-1][j-1]\nfor _ in range(q):\n    a,b,c,d = map(int,input().split())\n    print(p[c][d]-p[a-1][d]-p[c][b-1]+p[a-1][b-1])",
+    "solutionJs": "function solve(input) {\n  const nums = input.trim().split(/\\s+/).map(Number);\n  const [h, w, q] = nums;\n  const p = Array.from({ length: h + 1 }, () => Array(w + 1).fill(0));\n  let pos = 3;\n  for (let i = 1; i <= h; i++) {\n    for (let j = 1; j <= w; j++) {\n      p[i][j] = nums[pos++] + p[i - 1][j] + p[i][j - 1] - p[i - 1][j - 1];\n    }\n  }\n  const answers = [];\n  for (let i = 0; i < q; i++) {\n    const a = nums[pos++], b = nums[pos++], c = nums[pos++], d = nums[pos++];\n    answers.push(p[c][d] - p[a - 1][d] - p[c][b - 1] + p[a - 1][b - 1]);\n  }\n  return answers.join(\"\\n\");\n}",
     "samples": [
       {
         "input": "2 3 2\n1 2 3\n4 5 6\n1 2 2 3\n2 2 2 2",

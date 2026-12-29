@@ -4,7 +4,7 @@ self.onmessage = async function ({data}) {
   let output = "";
   const append = value => {
     const text = String(value);
-    if (output.length + text.length > 16384) throw new Error("输出超过 16 384 个字符");
+    if (output.length + text.length > 262144) throw new Error("输出超过 262 144 个字符");
     output += text;
   };
   try {

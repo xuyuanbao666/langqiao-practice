@@ -1,8 +1,10 @@
 # 桥练 · 蓝桥杯算法训练台
 
-一个面向蓝桥杯备赛的中文算法练习网站，附 Windows x64 离线应用。18 道原创练习分为基础模拟、排序与序列、前缀与差分、查找与优化、动态规划和图论搜索六个专题。每题含题面、输入输出格式、两组样例、三组补充测试、提示及 Python 参考解法。
+一个面向蓝桥杯备赛的中文算法练习网站，附 Windows x64 离线应用。18 道原创练习分为基础模拟、排序与序列、前缀与差分、查找与优化、动态规划和图论搜索六个专题。每题含题面、输入输出格式、两组样例、三组补充测试、提示及 Python、JavaScript 两种参考解法。
 
 ## 下载 Windows 版
+
+网页版和源码包含双语解法。以下 Windows 下载包为先前构建，内容以打包时版本为准。
 
 [下载 Qiaolian-Windows-x64.zip](https://github.com/xuyuanbao666/langqiao-practice/raw/refs/heads/main/dist/downloads/Qiaolian-Windows-x64.zip)
 
@@ -27,13 +29,15 @@ python -m http.server 8000 --directory dist
 
 ## 判题与本地构建
 
-每组测试在独立 Worker 中运行。每组墙钟限时 3.5 秒，按空白分隔比较输出。Python 使用随包分发的 Skulpt，支持常见 Python 3 语法和部分标准库。JavaScript 使用设备浏览器的引擎。评测数据随应用分发，适合个人自测。
+每组测试在独立 Worker 中运行。每组墙钟限时 3.5 秒，输出上限为 262,144 个字符，按空白分隔比较输出。Python 使用随包分发的 Skulpt，支持常见 Python 3 语法和部分标准库。JavaScript 使用设备浏览器的引擎。评测数据随应用分发，适合个人自测。
 
 执行题库与运行时校验需要 Node.js 18 或更新版本。
 
 ```sh
 node tools/check.mjs
 ```
+
+[题库持续集成](https://github.com/xuyuanbao666/langqiao-practice/actions/workflows/checks.yml) 会用随包判题脚本依次执行两种语言的解法，覆盖每题的 5 组数据以及 7 组额外边界数据。大输入由自检脚本即时生成，包括 10 万班次的二分查找和 1 万次区间查询。
 
 在 x86-64 Linux 上使用 Python 3、MinGW-w64，或带 PE 链接支持的 GNU GCC/binutils，即可重新生成 Windows 包。可选的 `--html` 同时导出双击即可使用的离线单文件网页。
 

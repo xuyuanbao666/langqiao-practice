@@ -74,7 +74,7 @@ window.QJudge = (() => {
           pipe.port1.postMessage({stop:true});
           result={ok:false,error:"运行超时（每组限时 3.5 秒）"};
         }
-        const output=typeof result?.output === "string" ? result.output.slice(0,16384) : "";
+        const output=typeof result?.output === "string" ? result.output.slice(0,262144) : "";
         const row={input:item.input,expected:item.output,output,error:result?.error || "",pass:result?.ok===true && (item.output===undefined || normalize(output)===normalize(item.output)),ms:Math.round(performance.now()-start)};
         rows.push(row); onCase(rows.slice());
         if(result?.error?.includes("运行超时")) break;

@@ -1,6 +1,6 @@
 const scope = new URL(self.registration.scope).pathname;
 const prefix = "qiaolian:" + scope + ":";
-const cacheName = prefix + "v1.0.0";
+const cacheName = prefix + "v1.0.1";
 const paths = ["./", "./index.html", "./app.css", "./art.js", "./app.js", "./judge.js", "./worker.js", "./problems.json", "./manifest.webmanifest", "./media/icon-192.png", "./media/icon-512.png", "./vendor/skulpt.min.js", "./vendor/skulpt-stdlib.js"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(cacheName).then(c=>c.addAll(paths)).then(()=>self.skipWaiting()));

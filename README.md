@@ -76,3 +76,9 @@ python3 tools/build_desktop.py --html Qiaolian-Offline.html
 | `dist/vendor/` | Skulpt 运行时、内置库和版权许可 |
 
 题目及桥梁插画为本项目原创。桥练是独立备赛工具，与赛事主办方无隶属关系。Python 组件来自 [Skulpt](https://github.com/skulpt/skulpt-dist)，许可随附于 [vendor/LICENSE.txt](dist/vendor/LICENSE.txt)。
+
+## 许可范围
+
+桥练的原创判题逻辑、参考解法、网页代码和 Windows 启动器采用 [MIT 许可证](LICENSE)。
+
+题面和插画不在本次软件许可范围内。Skulpt 的运行时与内置库请参见 [上游许可](dist/vendor/LICENSE.txt) 和 [版本来源](dist/vendor/ORIGIN.txt)。

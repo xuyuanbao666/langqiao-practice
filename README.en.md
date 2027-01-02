@@ -32,3 +32,9 @@ Open <http://127.0.0.1:8000/>. The browser and desktop versions store progress s
 Each case runs in a worker with a 3.5-second wall-clock limit and 262,144-character output limit. Output is compared token by token. Python uses [Skulpt](dist/vendor/LICENSE.txt) with a subset of Python 3. Cases ship with the app for self-study.
 
 Run `node tools/check.mjs` with Node.js 18 or later. The [self-check](tools/check.mjs) exercises solutions in both languages, including extra boundary cases. The [desktop builder](tools/build_desktop.py) can also export standalone HTML. This is an independent practice project with original problems.
+
+## License
+
+Qiaolian’s original judging logic, reference solutions, web application code and Windows launcher are covered by the [MIT License](LICENSE).
+
+Problem statements and illustrations are outside this software grant. The bundled Skulpt runtime and libraries retain their [original license](dist/vendor/LICENSE.txt) and [source information](dist/vendor/ORIGIN.txt).

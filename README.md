@@ -1,33 +1,54 @@
-# 桥练 · 蓝桥杯算法训练台
+<h1 align="center">桥练 · 蓝桥杯算法训练台</h1>
 
-一个面向蓝桥杯备赛的中文算法练习网站，附 Windows x64 离线应用。18 道原创练习分为基础模拟、排序与序列、前缀与差分、查找与优化、动态规划和图论搜索六个专题。每题含题面、输入输出格式、两组样例、三组补充测试、提示及 Python、JavaScript 两种参考解法。
+<p align="center">18 道原创题，6 个专题。用 Python 或 JavaScript 在浏览器里写代码、跑样例、看失败用例。</p>
 
-## 下载 Windows 版
+<p align="center">
+  <a href="https://github.com/xuyuanbao666/langqiao-practice/raw/refs/heads/main/dist/downloads/Qiaolian-Windows-x64.zip">Windows x64 下载</a> &nbsp;·&nbsp; <a href="dist/problems.json">查看题库</a> &nbsp;·&nbsp; <a href="https://github.com/xuyuanbao666/langqiao-practice/actions/workflows/checks.yml">判题检查</a> &nbsp;·&nbsp; <a href="README.en.md">English</a>
+</p>
 
-Windows x64 便携版 1.0.1 和网页版均包含 18 道题的双语参考解法。[自动检查记录](https://github.com/xuyuanbao666/langqiao-practice/actions/runs/52450665014) 覆盖判题自检、Windows 启动与内嵌页面校验。此包未进行代码签名。
+<p align="center">
+  <img src="docs/readme/ticket.svg" width="100%" alt="车票校验码第一组样例。3、0、2、0、5 逐位相加，结果为 10。">
+</p>
 
-ZIP 的 SHA-256 为 `032170a008b53c83913ecc5a1859a984469fa6dc07da13db917d89adb59aa93e`。
+## 从一张车票开始
 
-[下载 Qiaolian-Windows-x64.zip](https://github.com/xuyuanbao666/langqiao-practice/raw/refs/heads/main/dist/downloads/Qiaolian-Windows-x64.zip)
+在「全部题库」搜索 [LQ-001 车票校验码](dist/problems.json)。输入 `30205`，逐位相加得到 `10`。再试试 `0008`，前导零不影响答案。输入最长有 1,000 位，可以直接按字符遍历。
 
-在 Windows 10 或 11 的 64 位电脑上解压，双击 `Qiaolian.exe`。应用将内置页面写入当前用户的本地应用目录，优先在 Edge 独立窗口打开，也支持使用默认现代浏览器打开。题库、界面和判题组件都在包内，无需安装 Python 或 Node.js。
+1. 选择 Python 或 JavaScript。Python 从 `input()` 读取，用 `print()` 输出。JavaScript 在 `solve(input)` 中返回答案。
+2. 点击「运行样例」检查两组公开数据，再点「提交评测」检查本题全部五组。出错时，可展开对比输入、期望值和实际结果。
+3. 按题目和语言保存草稿，收藏想重做的题目。网页与 Windows 应用各自保存进度。
 
-## 打开网站
+| 专题 | 可以先做 | 练习重点 |
+| --- | --- | --- |
+| 基础模拟 | 车票校验码 | 数位拆分 |
+| 排序与序列 | 不重样的路标 | 滑动窗口 |
+| 前缀与差分 | 沿河里程 | 区间求和 |
+| 查找与优化 | 第一班摆渡车 | 二分查找 |
+| 动态规划 | 远足背包 | 容量与选取 |
+| 图论搜索 | 跨河最短路 | 路径代价 |
 
-安装了 Python 3 的电脑可从仓库根目录运行以下命令，然后在浏览器打开终端显示的端口，默认地址为 `http://localhost:8000/`。
+## 两种打开方式
 
-```sh
-python -m http.server 8000 --directory dist
+**Windows 10 / 11 x64。** 下载 [便携版 1.0.1](https://github.com/xuyuanbao666/langqiao-practice/raw/refs/heads/main/dist/downloads/Qiaolian-Windows-x64.zip)，解压后运行 `Qiaolian.exe`。程序把内置页面写入当前用户的本地应用目录，优先用 Edge 独立窗口打开，也可使用默认浏览器。软件包未签名，无需预装 Python 或 Node.js。
+
+<details>
+<summary>校验 Windows ZIP</summary>
+
+[构建和内容核验记录](https://github.com/xuyuanbao666/langqiao-practice/actions/runs/52450665014) · SHA-256
+
+```text
+032170a008b53c83913ecc5a1859a984469fa6dc07da13db917d89adb59aa93e
 ```
 
-部署时将 `dist/` 作为静态网站根目录即可。手机访问 HTTPS 部署后，可在应用内点「安装应用」，或从浏览器菜单添加到主屏幕。首次加载完成后，在安装面板看到「本设备的离线题库已就绪」即可断网练习。
+</details>
 
-## 第一次练习
+**网页。** 使用 Python 3 在仓库根目录启动本机静态服务。
 
-1. 在「全部题库」搜索「车票校验码」，或按难度选择「入门」。
-2. 选择 Python 或 JavaScript 并编写代码。Python 用 `input()` 和 `print()`，JavaScript 用 `solve(input)` 接收完整输入并返回答案。
-3. 「运行样例」检查两组公开样例，「提交评测」检查本题全部五组数据并记录结果。展开失败项可对照输入、期望输出和实际输出。还可自行输入数据运行。
-4. 点击书签收藏题目，在「练习记录」查看每次提交。草稿按题目及语言分别保存，收藏、草稿和进度保存在当前浏览器配置中。网页与 Windows 版各自保存记录。
+```sh
+python -m http.server 8000 --bind 127.0.0.1 --directory dist
+```
+
+打开 <http://127.0.0.1:8000/>。部署时以 `dist/` 作为网站根目录。手机访问 HTTPS 站点后可添加到主屏幕，等安装面板显示「本设备的离线题库已就绪」再断网。
 
 ## 判题与本地构建
 
